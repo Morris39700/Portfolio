@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Achia Portfolio</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-screen" class="login-screen" style="display: none;">
+        <div class="login-card">
+            <h2><i class="fas fa-user-lock"></i> Admin Login</h2>
+            <p class="login-subtitle">Enter your credentials to access the admin panel</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-right-to-bracket"></i> Login</button>
+            </form>
+        </div>
+    </div>
+    <div class="admin-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-user-shield"></i> Admin Panel</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#personal" class="nav-item" data-section="personal">
+                            <i class="fas fa-user"></i>
+                            <span>Personal Info</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#skills" class="nav-item" data-section="skills">
+                            <i class="fas fa-code"></i>
+                            <span>Skills & Technologies</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#projects" class="nav-item" data-section="projects">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Manage Projects</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#images" class="nav-item" data-section="images">
+                            <i class="fas fa-images"></i>
+                            <span>Image Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#messages" class="nav-item" data-section="messages">
+                            <i class="fas fa-envelope"></i>
+                            <span>Contact Messages</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-item" data-section="settings">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <button class="sidebar-toggle hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                    <h1 id="section-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <a href="index.html" class="btn btn-secondary" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Profile
+                    </a>
+                </div>
+                <div class="header-right">
+                    <div class="admin-info">
+                        <span>Welcome, Admin</span>
+                        <button class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-projects">0</h3>
+                            <p>Total Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-messages">0</h3>
+                            <p>New Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-views">0</h3>
+                            <p>Portfolio Views</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="last-update">Today</h3>
+                            <p>Last Updated</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="recent-messages">
+                        <h3>Recent Messages</h3>
+                        <div id="recent-messages-list" class="messages-list">
+                            <!-- Messages will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="showAddProjectModal()">
+                                <i class="fas fa-plus"></i> Add New Project
+                            </button>
+                            <button class="btn btn-secondary" onclick="refreshData()">
+                                <i class="fas fa-sync"></i> Refresh Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Info Section -->
+            <section id="personal" class="content-section">
+                <div class="section-header">
+                    <h2>Personal Information</h2>
+                    <button class="btn btn-primary" onclick="savePersonalInfo()">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+
+                <div class="personal-info-container">
+                    <div class="form-group">
+                        <label for="personal-name">Full Name</label>
+                        <input type="text" id="personal-name" placeholder="Your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="personal-title">Professional Title</label>
+                        <input type="text" id="personal-title" placeholder="e.g., Full Stack Developer">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="personal-description">Hero Description</label>
+                        <textarea id="personal-description" rows="3" placeholder="Brief description for hero section"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="personal-about1">About Text (Paragraph 1)</label>
+                        <textarea id="personal-about1" rows="4" placeholder="First paragraph about yourself"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="personal-about2">About Text (Paragraph 2)</label>
+                        <textarea id="personal-about2" rows="4" placeholder="Second paragraph about yourself"></textarea>
+                    </div>
+
+                    <div class="stats-container">
+                        <h3>Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-input">
+                                <label for="stat1-number">Stat 1 Number</label>
+                                <input type="text" id="stat1-number" placeholder="3+">
+                                <label for="stat1-label">Stat 1 Label</label>
+                                <input type="text" id="stat1-label" placeholder="Years Experience">
+                            </div>
+                            <div class="stat-input">
+                                <label for="stat2-number">Stat 2 Number</label>
+                                <input type="text" id="stat2-number" placeholder="20+">
+                                <label for="stat2-label">Stat 2 Label</label>
+                                <input type="text" id="stat2-label" placeholder="Projects Completed">
+                            </div>
+                            <div class="stat-input">
+                                <label for="stat3-number">Stat 3 Number</label>
+                                <input type="text" id="stat3-number" placeholder="15+">
+                                <label for="stat3-label">Stat 3 Label</label>
+                                <input type="text" id="stat3-label" placeholder="Happy Clients">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-container">
+                        <h3>Contact Information</h3>
+                        <div class="contact-grid">
+                            <div class="form-group">
+                                <label for="contact-email">Email</label>
+                                <input type="email" id="contact-email" placeholder="your@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-phone">Phone</label>
+                                <input type="text" id="contact-phone" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-location">Location</label>
+                                <input type="text" id="contact-location" placeholder="Your City, Country">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-container">
+                        <h3>Social Media Links</h3>
+                        <div class="social-grid">
+                            <div class="form-group">
+                                <label for="social-github">GitHub URL</label>
+                                <input type="url" id="social-github" placeholder="https://github.com/username">
+                            </div>
+                            <div class="form-group">
+                                <label for="social-linkedin">LinkedIn URL</label>
+                                <input type="url" id="social-linkedin" placeholder="https://linkedin.com/in/username">
+                            </div>
+                            <div class="form-group">
+                                <label for="social-twitter">Twitter URL</label>
+                                <input type="url" id="social-twitter" placeholder="https://twitter.com/username">
+                            </div>
+                            <div class="form-group">
+                                <label for="social-instagram">Instagram URL</label>
+                                <input type="url" id="social-instagram" placeholder="https://instagram.com/username">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills" class="content-section">
+                <div class="section-header">
+                    <h2>Skills & Technologies</h2>
+                    <button class="btn btn-primary" onclick="saveSkills()">
+                        <i class="fas fa-save"></i> Save Skills
+                    </button>
+                </div>
+
+                <div class="skills-management">
+                    <div class="skill-category-container">
+                        <h3>Frontend Skills</h3>
+                        <div id="frontend-skills" class="skills-list">
+                            <!-- Frontend skills will be loaded here -->
+                        </div>
+                        <div class="add-skill-form">
+                            <select id="frontend-skills-dropdown" class="skill-dropdown">
+                                <option value="">Select a skill to add...</option>
+                            </select>
+                            <button class="btn btn-small btn-primary" onclick="addSkill('frontend')">Add Selected Skill</button>
+                        </div>
+                        <div class="custom-skill-form">
+                            <h4>Or add custom skill:</h4>
+                            <div class="custom-inputs">
+                                <input type="text" id="new-frontend-skill" placeholder="Custom skill name">
+                                <input type="text" id="new-frontend-icon" placeholder="FontAwesome icon class">
+                                <button class="btn btn-small btn-secondary" onclick="addSkill('frontend')">Add Custom Skill</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category-container">
+                        <h3>Backend Skills</h3>
+                        <div id="backend-skills" class="skills-list">
+                            <!-- Backend skills will be loaded here -->
+                        </div>
+                        <div class="add-skill-form">
+                            <select id="backend-skills-dropdown" class="skill-dropdown">
+                                <option value="">Select a skill to add...</option>
+                            </select>
+                            <button class="btn btn-small btn-primary" onclick="addSkill('backend')">Add Selected Skill</button>
+                        </div>
+                        <div class="custom-skill-form">
+                            <h4>Or add custom skill:</h4>
+                            <div class="custom-inputs">
+                                <input type="text" id="new-backend-skill" placeholder="Custom skill name">
+                                <input type="text" id="new-backend-icon" placeholder="FontAwesome icon class">
+                                <button class="btn btn-small btn-secondary" onclick="addSkill('backend')">Add Custom Skill</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category-container">
+                        <h3>Tools & Others</h3>
+                        <div id="tools-skills" class="skills-list">
+                            <!-- Tools skills will be loaded here -->
+                        </div>
+                        <div class="add-skill-form">
+                            <select id="tools-skills-dropdown" class="skill-dropdown">
+                                <option value="">Select a skill to add...</option>
+                            </select>
+                            <button class="btn btn-small btn-primary" onclick="addSkill('tools')">Add Selected Skill</button>
+                        </div>
+                        <div class="custom-skill-form">
+                            <h4>Or add custom skill:</h4>
+                            <div class="custom-inputs">
+                                <input type="text" id="new-tools-skill" placeholder="Custom skill name">
+                                <input type="text" id="new-tools-icon" placeholder="FontAwesome icon class">
+                                <button class="btn btn-small btn-secondary" onclick="addSkill('tools')">Add Custom Skill</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Projects</h2>
+                    <button class="btn btn-primary" onclick="showAddProjectModal()">
+                        <i class="fas fa-plus"></i> Add New Project
+                    </button>
+                </div>
+
+                <div class="projects-table-container">
+                    <table class="projects-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Technologies</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects-table-body">
+                            <!-- Projects will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Image Management Section -->
+            <section id="images" class="content-section">
+                <div class="section-header">
+                    <h2>Image Management</h2>
+                </div>
+
+                <div class="images-container">
+                    <div class="image-upload-section">
+                        <h3>Profile Picture</h3>
+                        <div class="image-upload-area">
+                            <div class="current-image" id="current-profile-image">
+                                <i class="fas fa-user-circle"></i>
+                                <p>No profile image uploaded</p>
+                            </div>
+                            <div class="upload-controls">
+                                <input type="file" id="profile-image-input" accept="image/*" style="display: none;">
+                                <button class="btn btn-primary" onclick="document.getElementById('profile-image-input').click()">
+                                    <i class="fas fa-upload"></i> Upload Profile Picture
+                                </button>
+                                <button class="btn btn-danger" onclick="removeImage('profile')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="image-upload-section">
+                        <h3>Hero Background Image</h3>
+                        <div class="image-upload-area">
+                            <div class="current-image hero-image" id="current-hero-image">
+                                <i class="fas fa-image"></i>
+                                <p>No hero background uploaded</p>
+                            </div>
+                            <div class="upload-controls">
+                                <input type="file" id="hero-image-input" accept="image/*" style="display: none;">
+                                <button class="btn btn-primary" onclick="document.getElementById('hero-image-input').click()">
+                                    <i class="fas fa-upload"></i> Upload Hero Background
+                                </button>
+                                <button class="btn btn-danger" onclick="removeImage('hero')">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-images-section">
+                        <h3>Project Images</h3>
+                        <p>Project images can be uploaded when adding or editing projects in the Projects section.</p>
+                        <div id="project-images-list" class="project-images-grid">
+                            <!-- Project images will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="image-tips">
+                        <h3>Image Guidelines</h3>
+                        <ul>
+                            <li><strong>Profile Picture:</strong> Square format (1:1 ratio), 300x300px minimum</li>
+                            <li><strong>Hero Background:</strong> Wide format (16:9 ratio), 1920x1080px recommended</li>
+                            <li><strong>Project Images:</strong> 16:9 or 4:3 ratio, 800x600px minimum</li>
+                            <li><strong>File Formats:</strong> JPG, PNG, WebP supported</li>
+                            <li><strong>File Size:</strong> Maximum 5MB per image</li>
+                            <li><strong>Optimization:</strong> Compress images for better loading speed</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages" class="content-section">
+                <div class="section-header">
+                    <h2>Contact Messages</h2>
+                    <div class="message-filters">
+                        <select id="message-filter">
+                            <option value="all">All Messages</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="messages-container">
+                    <div id="messages-list" class="messages-list">
+                        <!-- Messages will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h2>Admin Settings</h2>
+                </div>
+
+                <div class="settings-form">
+                    <div class="form-group">
+                        <label for="admin-email">Admin Email</label>
+                        <input type="email" id="admin-email" value="admin@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="notification-email">Notification Email</label>
+                        <input type="email" id="notification-email" value="notifications@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="auto-notify">Auto-notify on new messages</label>
+                        <input type="checkbox" id="auto-notify" checked>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Project Modal -->
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Project</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="project-form">
+                <div class="form-group">
+                    <label for="project-title">Project Title</label>
+                    <input type="text" id="project-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="project-description">Description</label>
+                    <textarea id="project-description" name="description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="project-technologies">Technologies (comma-separated)</label>
+                    <input type="text" id="project-technologies" name="technologies" placeholder="React, Node.js, MongoDB">
+                </div>
+                <div class="form-group">
+                    <label for="project-icon">Icon Class (FontAwesome)</label>
+                    <input type="text" id="project-icon" name="icon" placeholder="fas fa-project-diagram">
+                </div>
+                <div class="form-group">
+                    <label for="project-demo">Demo Link</label>
+                    <input type="url" id="project-demo" name="demoLink" placeholder="https://demo.example.com">
+                </div>
+                <div class="form-group">
+                    <label for="project-github">GitHub Link</label>
+                    <input type="url" id="project-github" name="githubLink" placeholder="https://github.com/username/project">
+                </div>
+                <div class="form-group">
+                    <label for="project-image">Project Image</label>
+                    <input type="file" id="project-image" name="projectImage" accept="image/*">
+                    <small class="form-help">Upload an image for this project (optional)</small>
+                    <div id="current-project-image" class="current-project-image" style="display: none;">
+                        <img src="" alt="Current project image" style="max-width: 200px; max-height: 150px; margin-top: 10px;">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProjectModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Detail Modal -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Message Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div id="message-details">
+                <!-- Message details will be loaded here -->
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeMessageModal()">Close</button>
+                <button class="btn btn-primary" onclick="markAsRead()">Mark as Read</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="database.js"></script>
+    <script src="admin.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

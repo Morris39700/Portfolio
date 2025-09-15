@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Information</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 2rem;
+        }
+        .info-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .nav-links {
+            display: grid;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .nav-link {
+            display: block;
+            padding: 1rem 1.5rem;
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        .nav-link:hover {
+            background: #059669;
+        }
+        .nav-link.secondary {
+            background: #6b7280;
+        }
+        .nav-link.secondary:hover {
+            background: #4b5563;
+        }
+        .description {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        .folder-structure {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="info-container">
+        <h1>Portfolio Frontend</h1>
+        
+        <div class="description">
+            <p>This folder contains all the frontend files for your portfolio website. The admin panel is located in the <strong>Admin</strong> folder.</p>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">
+                🌐 View Portfolio Website
+            </a>
+            <a href="../Admin/admin.html" class="nav-link secondary">
+                🎛️ Access Admin Panel
+            </a>
+            <a href="README.md" class="nav-link secondary">
+                📖 Portfolio Documentation
+            </a>
+        </div>
+        
+        <div class="folder-structure">
+            <strong>Current Structure:</strong><br>
+            📁 Admin/          - Admin panel and database<br>
+            ├── admin.html     - Admin interface<br>
+            ├── admin.js       - Admin functionality<br>
+            ├── admin-styles.css - Admin styling<br>
+            ├── database.js    - Database system<br>
+            ├── config.js      - Configuration<br>
+            └── ADMIN_README.md - Admin documentation<br><br>
+            📁 Portfolio/      - Frontend website<br>
+            ├── index.html     - Main portfolio page<br>
+            ├── styles.css     - Portfolio styling<br>
+            ├── script.js      - Portfolio functionality<br>
+            └── README.md      - Portfolio documentation
+        </div>
+        
+        <div style="margin-top: 2rem; color: #6b7280;">
+            <p><strong>How it works:</strong></p>
+            <p>• The <strong>Portfolio</strong> folder contains your public-facing website</p>
+            <p>• The <strong>Admin</strong> folder contains the management system</p>
+            <p>• Both share the same database (database.js) for data consistency</p>
+            <p>• Changes made in the admin panel automatically update the portfolio</p>
+        </div>
+    </div>
+</body>
+</html>

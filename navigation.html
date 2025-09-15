@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Navigation</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 2rem;
+        }
+        .nav-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .nav-links {
+            display: grid;
+            gap: 1rem;
+        }
+        .nav-link {
+            display: block;
+            padding: 1rem 1.5rem;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+        .nav-link:hover {
+            background: #2563eb;
+        }
+        .nav-link.secondary {
+            background: #6b7280;
+        }
+        .nav-link.secondary:hover {
+            background: #4b5563;
+        }
+        .description {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-container">
+        <h1>Portfolio Management</h1>
+        <p class="description">Choose where you want to go:</p>
+        
+        <div class="nav-links">
+            <a href="admin.html" class="nav-link">
+                🎛️ Admin Panel
+            </a>
+            <a href="../Portfolio/index.html" class="nav-link secondary">
+                🌐 View Portfolio
+            </a>
+            <a href="ADMIN_README.md" class="nav-link secondary">
+                📖 Admin Documentation
+            </a>
+        </div>
+        
+        <div style="margin-top: 2rem; text-align: center; color: #6b7280;">
+            <p><strong>Quick Access:</strong></p>
+            <p>• <strong>Admin Panel:</strong> Manage projects, messages, and settings</p>
+            <p>• <strong>Portfolio:</strong> View your public portfolio website</p>
+            <p>• <strong>Documentation:</strong> Learn how to use the admin panel</p>
+        </div>
+    </div>
+</body>
+</html>
+
